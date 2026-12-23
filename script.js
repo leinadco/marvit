@@ -1,4 +1,20 @@
 const lavori = {
+    lavoro8: {
+        titolo: "Riqualificazione di vialetto carrabile in masselli autobloccanti multiformato effetto pietra",
+        descrizioni:
+            "Riqualificazione completa di un lungo vialetto carrabile curvo, prima in semplice calcestruzzo, mediante la posa di masselli autobloccanti multiformato in calcestruzzo vibrato con finitura effetto pietra naturale, nelle tonalità calde del grigio e del marrone. Gli elementi di diverse dimensioni, posati a corsi sfalsati, seguono l'andamento curvilineo del percorso e si integrano con il muro in pietra e con il giardino circostante, mentre una bordura di masselli più scuri definisce i margini lungo le aiuole. La posa a secco su letto di allettamento garantisce stabilità al passaggio dei veicoli, un buon drenaggio delle acque meteoriche attraverso le fughe e una manutenzione semplice nel tempo. Le immagini mostrano l'intero percorso del lavoro: il vialetto prima dell'intervento, le fasi di posa, il dettaglio del taglio e della sagomatura dei masselli, fino al risultato finale.",
+        immagini: [
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-completato-1.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-in-fase-di-posa-2.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-in-fase-di-posa-3.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-dettaglio-posa-4.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-5.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-6.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-7.jpg",
+        ],
+        altText:
+            "Vialetto carrabile curvo in masselli autobloccanti multiformato effetto pietra, tra giardino e muro in pietra.",
+    },
     lavoro7: {
         titolo: "Corte esterna in masselli autobloccanti anticati",
         descrizioni:
