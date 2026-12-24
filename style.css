@@ -6,6 +6,31 @@
     box-sizing: border-box;
 }
 
+/* Colori del tema: verde predominante e blu di accento per le
+   pavimentazioni; nella scheda legno i due colori si scambiano. */
+:root {
+    --verde: rgb(0, 127, 0);
+    --verde-scuro: rgb(0, 67, 0);
+    --verde-chiaro: rgba(125, 255, 125, 0.5);
+    --blu: #1414c8;
+    --blu-scuro: #0d0d8a;
+    --blu-chiaro: rgba(125, 149, 255, 0.589);
+
+    --principale: var(--verde);
+    --principale-scuro: var(--verde-scuro);
+    --principale-chiaro: var(--verde-chiaro);
+    --accento: var(--blu);
+    --accento-chiaro: var(--blu-chiaro);
+}
+
+body.legno {
+    --principale: var(--blu);
+    --principale-scuro: var(--blu-scuro);
+    --principale-chiaro: var(--blu-chiaro);
+    --accento: var(--verde);
+    --accento-chiaro: var(--verde-chiaro);
+}
+
 body {
     margin: 8px;
     font-family: Arial, Helvetica, sans-serif;
@@ -17,9 +42,9 @@ body {
    ======================================== */
 
 header {
-    border: 5px solid rgb(0, 127, 0);
+    border: 5px solid var(--principale);
     border-radius: 18px;
-    color: rgb(0, 67, 0);
+    color: var(--principale-scuro);
 }
 
 header div {
@@ -48,9 +73,57 @@ header p {
 }
 
 header hr {
-    border: 3px solid green;
+    border: 3px solid var(--principale);
     border-radius: 25px;
     margin: 12px 8px;
+}
+
+/* ========================================
+   2B. SCHEDE PAVIMENTAZIONI / LEGNO
+   ======================================== */
+
+.schede {
+    display: flex;
+    gap: 8px;
+    margin: 14px 4px 0;
+}
+
+.scheda {
+    flex: 1;
+    font: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    padding: 12px 6px;
+    background-color: white;
+    border: 3px solid;
+    border-radius: 14px 14px 0 0;
+    cursor: pointer;
+}
+
+.scheda-pavimentazioni {
+    border-color: var(--verde);
+    color: var(--verde-scuro);
+}
+
+.scheda-legno {
+    border-color: var(--blu);
+    color: var(--blu-scuro);
+}
+
+.scheda-pavimentazioni.attiva {
+    background-color: var(--verde);
+    color: white;
+}
+
+.scheda-legno.attiva {
+    background-color: var(--blu);
+    color: white;
+}
+
+.galleria-vuota {
+    padding: 24px 10px;
+    font-size: 16px;
+    line-height: 1.6;
 }
 
 /* ========================================
@@ -66,7 +139,7 @@ section {
 }
 
 section ~ hr {
-    border: 2px solid green;
+    border: 2px solid var(--principale);
     margin: 4px;
 }
 
@@ -96,18 +169,18 @@ details {
     cursor: pointer;
 }
 details[open] summary {
-    border: 2px solid rgba(125, 149, 255, 0.589);
+    border: 2px solid var(--accento-chiaro);
     border-radius: 10px;
 }
 details[open] {
     background-color: white;
 }
-details[open] summary #work-image {
+details[open] summary .work-image {
     display: none;
 }
 
 #works-container hr {
-    border: 1px solid blue;
+    border: 1px solid var(--accento);
     border-radius: 25px;
     margin: 16px 4px;
 }
@@ -115,7 +188,7 @@ details[open] summary #work-image {
 .job-container {
     padding: 10px 4px;
     border-radius: 10px;
-    border: 2px solid rgba(125, 255, 125, 0.5);
+    border: 2px solid var(--principale-chiaro);
 }
 
 .job-container p {
