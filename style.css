@@ -390,8 +390,7 @@ footer a {
     main hr {
         display: none;
     }
-    .intro, .why-choose-us {
-    }
+
     #works-container {
         display: grid;
         grid-template-columns: repeat(3, auto);
