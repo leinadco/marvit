@@ -228,6 +228,11 @@ footer a {
    ======================================== */
 
 @media (min-width: 769px) {
+    body {
+        margin: 16px;
+        width: 85%;
+        margin: 0 auto;
+    }
     .logo {
         width: 72px;
     }
@@ -252,7 +257,11 @@ footer a {
     section {
         padding: 22px 16px;
     }
-
+    main hr {
+        display: none;
+    }
+    .intro, .why-choose-us {
+    }
     #works-container {
         display: grid;
         grid-template-columns: repeat(3, auto);
