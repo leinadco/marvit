@@ -1,4 +1,20 @@
 const lavori = {
+    lavoro8: {
+        titolo: "Riqualificazione di vialetto carrabile in masselli autobloccanti multiformato effetto pietra",
+        descrizioni:
+            "Riqualificazione completa di un lungo vialetto carrabile curvo, prima in semplice calcestruzzo, mediante la posa di masselli autobloccanti multiformato in calcestruzzo vibrato con finitura effetto pietra naturale, nelle tonalità calde del grigio e del marrone. Gli elementi di diverse dimensioni, posati a corsi sfalsati, seguono l'andamento curvilineo del percorso e si integrano con il muro in pietra e con il giardino circostante, mentre una bordura di masselli più scuri definisce i margini lungo le aiuole. La posa a secco su letto di allettamento garantisce stabilità al passaggio dei veicoli, un buon drenaggio delle acque meteoriche attraverso le fughe e una manutenzione semplice nel tempo. Le immagini mostrano l'intero percorso del lavoro: il vialetto prima dell'intervento, le fasi di posa, il dettaglio del taglio e della sagomatura dei masselli, fino al risultato finale.",
+        immagini: [
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-completato-1.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-in-fase-di-posa-2.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-in-fase-di-posa-3.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-dettaglio-posa-4.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-5.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-6.jpg",
+            "Tipo8-vialetto-carrabile-masselli-autobloccanti-prima-dei-lavori-7.jpg",
+        ],
+        altText:
+            "Vialetto carrabile curvo in masselli autobloccanti multiformato effetto pietra, tra giardino e muro in pietra.",
+    },
     lavoro7: {
         titolo: "Corte esterna in masselli autobloccanti anticati",
         descrizioni:
@@ -84,11 +100,77 @@ const lavori = {
             "Pavimentazione commerciale ed industriale in masselli autobloccanti e grigliati erbali/drenanti.",
     },
 };
-function displayWorks() {
-    const worksContainer = document.getElementById("works-container");
 
-    // Convert the 'lavori' object into an array of its values
-    const lavoriArray = Object.values(lavori);
+// Lavorazioni in legno (gazebo e altro): da riempire con lo stesso
+// sistema dei lavori di pavimentazione qui sopra, ad esempio:
+// const lavoriLegno = {
+//     lavoroLegno1: { titolo: "...", descrizioni: "...",
+//                     immagini: ["Legno1-...-1.jpg"], altText: "..." },
+// };
+const lavoriLegno = {};
+
+const contenutiSchede = {
+    pavimentazioni: {
+        slogan: "La tua soluzione per un pavimento pratico",
+        titoloIntroduzione:
+            "Pavimentazioni autobloccanti a Bari e provincia",
+        testoIntroduzione:
+            "Marvit realizza pavimentazioni autobloccanti per spazi esterni a Bari e nei comuni della provincia. Ci impegniamo a offrire soluzioni funzionali e curate nei dettagli, adattate alle esigenze di ogni progetto. Contattaci per ricevere informazioni sui nostri servizi e valutare il tuo progetto.",
+        testoPercheSceglierci:
+            "Siamo un'azienda dinamica, con esperienza nel settore delle pavimentazioni autobloccanti. Offriamo un servizio completo, dalla progettazione alla realizzazione, con attenzione ai dettagli e alla qualità dei lavori.",
+        lavori: lavori,
+    },
+    legno: {
+        slogan: "La tua soluzione per gazebo e lavorazioni in legno",
+        titoloIntroduzione:
+            "Gazebo e lavorazioni in legno a Bari e provincia",
+        testoIntroduzione:
+            "Marvit realizza gazebo in legno e diverse lavorazioni in legno per spazi esterni a Bari e nei comuni della provincia. Ci impegniamo a offrire soluzioni funzionali e curate nei dettagli, adattate alle esigenze di ogni progetto. Contattaci per ricevere informazioni sui nostri servizi e valutare il tuo progetto.",
+        testoPercheSceglierci:
+            "Siamo un'azienda dinamica, con esperienza nel settore delle lavorazioni in legno. Offriamo un servizio completo, dalla progettazione alla realizzazione e manutenzione, con attenzione ai dettagli e alla qualità dei lavori.",
+        lavori: lavoriLegno,
+    },
+};
+
+function selezionaScheda(nomeScheda) {
+    const contenuti = contenutiSchede[nomeScheda];
+
+    // Nella scheda legno il blu diventa il colore predominante
+    // e il verde passa ad accento (vedi style.css).
+    document.body.classList.toggle("legno", nomeScheda === "legno");
+
+    document.querySelectorAll(".scheda").forEach((scheda) => {
+        const attiva = scheda.dataset.scheda === nomeScheda;
+        scheda.classList.toggle("attiva", attiva);
+        scheda.setAttribute("aria-selected", attiva);
+    });
+
+    document.getElementById("slogan").textContent = contenuti.slogan;
+    document.getElementById("titolo-introduzione").textContent =
+        contenuti.titoloIntroduzione;
+    document.getElementById("testo-introduzione").textContent =
+        contenuti.testoIntroduzione;
+    document.getElementById("testo-perche-sceglierci").textContent =
+        contenuti.testoPercheSceglierci;
+
+    displayWorks(contenuti.lavori);
+}
+
+function displayWorks(lavoriDaMostrare) {
+    const worksContainer = document.getElementById("works-container");
+    worksContainer.innerHTML = "";
+
+    // Convert the works object into an array of its values
+    const lavoriArray = Object.values(lavoriDaMostrare);
+
+    if (lavoriArray.length === 0) {
+        const messaggio = document.createElement("p");
+        messaggio.classList.add("galleria-vuota");
+        messaggio.textContent =
+            "Le foto delle nostre lavorazioni in legno saranno presto disponibili. Contattaci per informazioni e preventivi.";
+        worksContainer.appendChild(messaggio);
+        return;
+    }
 
     lavoriArray.forEach((lavoro, index) => {
         const workContainer = document.createElement("div");
@@ -107,7 +189,7 @@ function displayWorks() {
         imgElement.alt = lavoro.altText;
         imgElement.loading = "lazy";
         imgElement.decoding = "async";
-        imgElement.id = "work-image";
+        imgElement.classList.add("work-image");
 
         summaryElement.appendChild(imgElement);
         detailsElement.appendChild(summaryElement);
@@ -138,4 +220,11 @@ function displayWorks() {
     });
 }
 
-displayWorks();
+document.querySelectorAll(".scheda").forEach((scheda) => {
+    scheda.addEventListener("click", () =>
+        selezionaScheda(scheda.dataset.scheda),
+    );
+});
+
+// All'apertura del sito si vede la scheda delle pavimentazioni.
+selezionaScheda("pavimentazioni");
