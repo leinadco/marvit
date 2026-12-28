@@ -111,7 +111,7 @@ const lavoriLegno = {
     lavoroLegno1: {
         titolo: "Gazebo rustico in tronchi di legno con tetto in tegole rosse",
         descrizioni:
-            "Realizzazione di gazebo rustico interamente in legno naturale, con struttura portante in tronchi massicci e parapetti intrecciati a rami incrociati, in stile naturale. La copertura a falde con tegole rosse a scaglia protegge l'area relax, arredata con tavolo e panche in legno, mentre le fioriere appese e la lanterna centrale completano l'atmosfera accogliente del giardino. Una soluzione artigianale e duratura per vivere gli spazi esterni in ogni stagione.",
+            "Realizzazione di gazebo rustico interamente in legno naturale, con struttura portante in tronchi massicci e parapetti intrecciati a rami incrociati, in stile naturale. La copertura in guaina, con forme di tegole rosse a scaglia, protegge l'area relax, arredata con tavolo e panche in legno, mentre le fioriere appese e la lanterna centrale completano l'atmosfera accogliente del giardino. Una soluzione artigianale e duratura per vivere gli spazi esterni in ogni stagione.",
         immagini: [
             "Legno1-gazebo-rustico-tronchi-legno-tetto-rosso-1.jpg",
         ],
