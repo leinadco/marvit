@@ -108,6 +108,16 @@ const lavori = {
 //                     immagini: ["Legno1-...-1.jpg"], altText: "..." },
 // };
 const lavoriLegno = {
+    lavoroLegno2: {
+        titolo: "Tavolo e panche rustiche in legno naturale",
+        descrizioni:
+            "Realizzazione artigianale di tavolo da esterno con due panche, interamente in legno naturale. Il piano del tavolo in tavole massicce levigate poggia su gambe in tronchi intrecciati, mentre le panche hanno schienali sagomati a fiamma e strutture in rami e tronchi dal disegno naturale, ogni pezzo unico. La finitura protettiva esalta le venature e rende il set resistente alle intemperie: ideale per giardini, gazebo e aree relax all'aperto.",
+        immagini: [
+            "Legno2-tavolo-panche-rustiche-legno-naturale-1.jpg",
+        ],
+        altText:
+            "Tavolo rustico in legno naturale con due panche dagli schienali sagomati a fiamma e gambe in tronchi intrecciati, su prato.",
+    },
     lavoroLegno1: {
         titolo: "Gazebo rustico in tronchi di legno con tetto in tegole rosse",
         descrizioni:
